@@ -1,0 +1,47 @@
+listen_addr: "127.0.0.1:18080"
+admin_addr: "127.0.0.1:18081"
+algorithm: "round_robin"
+log_level: "info"
+request_timeout: 10s
+dial_timeout: 2s
+drain_timeout: 30s
+
+consistent_hash:
+  header: ""
+  virtual_nodes: 150
+
+health_check:
+  active:
+    enabled: true
+    path: "/health"
+    interval: 5s
+    timeout: 500ms
+    unhealthy_threshold: 3
+    healthy_threshold: 2
+  passive:
+    enabled: true
+    max_failures: 3
+    cooldown: 10s
+
+retry:
+  max_retries: 2
+  retry_non_idempotent: false
+
+rate_limit:
+  enabled: true
+  rate: 20
+  burst: 20
+  idle_ttl: 5m
+  max_buckets: 10000
+  trusted_proxies: ["127.0.0.1"]
+
+backends:
+  - id: backend-1
+    url: http://127.0.0.1:19101
+    weight: 1
+  - id: backend-2
+    url: http://127.0.0.1:19102
+    weight: 1
+  - id: backend-3
+    url: http://127.0.0.1:19103
+    weight: 1

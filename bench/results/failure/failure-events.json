@@ -1,0 +1,23 @@
+﻿[
+    {
+        "Reqs":  6001,
+        "Failed":  0,
+        "ErrorPct":  0,
+        "DownMs":  174.9785,
+        "RecoverMs":  842.7663
+    },
+    {
+        "Reqs":  6001,
+        "Failed":  0,
+        "ErrorPct":  0,
+        "DownMs":  104.8347,
+        "RecoverMs":  992.5457
+    },
+    {
+        "Reqs":  6000,
+        "Failed":  0,
+        "ErrorPct":  0,
+        "DownMs":  84.2376,
+        "RecoverMs":  922.4392
+    }
+]

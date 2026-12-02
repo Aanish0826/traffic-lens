@@ -1,0 +1,46 @@
+﻿[
+  {
+    "initial_backends": 3,
+    "num_keys": 10000,
+    "virtual_nodes": 150,
+    "add_remapped": 2461,
+    "add_fraction": 0.2461,
+    "add_ideal": 0.25,
+    "remove_remapped": 2494,
+    "remove_fraction": 0.2494,
+    "remove_ideal": 0.25
+  },
+  {
+    "initial_backends": 4,
+    "num_keys": 10000,
+    "virtual_nodes": 150,
+    "add_remapped": 1934,
+    "add_fraction": 0.1934,
+    "add_ideal": 0.2,
+    "remove_remapped": 2007,
+    "remove_fraction": 0.2007,
+    "remove_ideal": 0.2
+  },
+  {
+    "initial_backends": 5,
+    "num_keys": 10000,
+    "virtual_nodes": 150,
+    "add_remapped": 1684,
+    "add_fraction": 0.1684,
+    "add_ideal": 0.16666666666666666,
+    "remove_remapped": 1695,
+    "remove_fraction": 0.1695,
+    "remove_ideal": 0.16666666666666666
+  },
+  {
+    "initial_backends": 10,
+    "num_keys": 10000,
+    "virtual_nodes": 150,
+    "add_remapped": 932,
+    "add_fraction": 0.0932,
+    "add_ideal": 0.09090909090909091,
+    "remove_remapped": 813,
+    "remove_fraction": 0.0813,
+    "remove_ideal": 0.09090909090909091
+  }
+]
