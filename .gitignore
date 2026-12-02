@@ -1,5 +1,6 @@
 .env
 *.exe
+coverage.out
 dashboard/node_modules/
 dashboard/dist/
 
