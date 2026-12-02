@@ -1,0 +1,40 @@
+services:
+  trafficlens:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "127.0.0.1:8081:8081"
+    environment:
+      TRAFFICLENS_CONFIG: /etc/trafficlens/config.yaml
+      TRAFFICLENS_ADMIN_ADDR: "0.0.0.0:8081"
+      TRAFFICLENS_ADMIN_KEY: "${TRAFFICLENS_ADMIN_KEY:?set TRAFFICLENS_ADMIN_KEY}"
+    depends_on:
+      - backend-1
+      - backend-2
+      - backend-3
+
+  backend-1:
+    build:
+      context: ..
+      dockerfile: testbackend/Dockerfile
+    command: ["--port=9001", "--id=backend-1", "--latency=5ms", "--error-rate=0"]
+    ports:
+      - "9001:9001"
+
+  backend-2:
+    build:
+      context: ..
+      dockerfile: testbackend/Dockerfile
+    command: ["--port=9002", "--id=backend-2", "--latency=5ms", "--error-rate=0"]
+    ports:
+      - "9002:9002"
+
+  backend-3:
+    build:
+      context: ..
+      dockerfile: testbackend/Dockerfile
+    command: ["--port=9003", "--id=backend-3", "--latency=5ms", "--error-rate=0"]
+    ports:
+      - "9003:9003"
