@@ -27,7 +27,7 @@ services:
     build:
       context: ..
       dockerfile: testbackend/Dockerfile
-    command: ["--port=9002", "--id=backend-2", "--latency=5ms", "--error-rate=0"]
+    command: ["--port=9002", "--id=backend-2", "--latency=15ms", "--error-rate=0"]
     ports:
       - "9002:9002"
 
@@ -35,6 +35,36 @@ services:
     build:
       context: ..
       dockerfile: testbackend/Dockerfile
-    command: ["--port=9003", "--id=backend-3", "--latency=5ms", "--error-rate=0"]
+    command: ["--port=9003", "--id=backend-3", "--latency=30ms", "--error-rate=0"]
     ports:
       - "9003:9003"
+
+  loadgen:
+    image: alpine:3.20
+    profiles: ["demo"]
+    depends_on:
+      - trafficlens
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache curl >/dev/null &&
+        i=0 &&
+        while true; do
+          i=$$((i + 1))
+          case $$((i % 5)) in
+            0) path="/api/users" ;;
+            1) path="/api/orders" ;;
+            2) path="/api/catalog" ;;
+            3) path="/api/checkout" ;;
+            *) path="/api/status" ;;
+          esac
+          key="user-$$((i % 8 + 1))"
+          if [ $$((i % 7)) -eq 0 ]; then
+            curl -s -o /dev/null -X PUT -d '{"demo":true}' -H "X-Client-Key: $$key" "http://trafficlens:8080$$path" || true
+          else
+            curl -s -o /dev/null -H "X-Client-Key: $$key" "http://trafficlens:8080$$path" || true
+          fi
+          sleep 0.2
+        done
